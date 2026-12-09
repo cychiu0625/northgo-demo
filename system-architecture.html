@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>系統功能架構圖</title>
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #5c6b7a;
+      --line: #d5dee6;
+      --card: #fff;
+      --bg: #f3f6f9;
+      --perm: #fdecee;
+      --perm-line: #e7a8b0;
+      --zone: #e8eef5;
+      --zone-front: #e7f6ef;
+      --zone-back: #fdecee;
+      --zone-cloud: #eef1f4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.45;
+    }
+    main { max-width: 1100px; margin: 0 auto; padding: 28px 16px 48px; }
+    h1 { margin: 0 0 8px; font-size: 1.45rem; font-weight: 650; letter-spacing: -0.02em; }
+    .legend { display: flex; gap: 16px; margin: 0 0 20px; color: var(--muted); font-size: 0.92rem; }
+    .legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .swatch {
+      width: 14px; height: 14px; border-radius: 3px;
+      background: var(--perm); border: 1px solid var(--perm-line);
+    }
+    .layer {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) 56px;
+      gap: 10px;
+      align-items: stretch;
+      margin-bottom: 12px;
+    }
+    .label, .zone {
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; font-size: 0.92rem; border-radius: 8px;
+    }
+    .zone { font-weight: 650; }
+    .front { background: var(--zone-front); }
+    .back { background: var(--zone-back); }
+    .cloud { background: var(--zone-cloud); }
+    .grid { display: grid; gap: 10px; }
+    .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      min-height: 76px;
+    }
+    .card strong { display: block; font-weight: 650; }
+    .card small { display: block; margin-top: 4px; color: var(--muted); }
+    .perm { background: var(--perm); border-color: var(--perm-line); }
+    @media (max-width: 860px) {
+      .g4, .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .layer { grid-template-columns: minmax(0, 1fr); }
+      .g4, .g3 { grid-template-columns: minmax(0, 1fr); }
+      .label, .zone { justify-content: flex-start; min-height: 36px; padding: 0 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>系統功能架構圖</h1>
+    <p class="legend"><span><i class="swatch"></i>紅色：登入與密碼檢查</span></p>
+
+    <section class="layer" aria-label="前端 UI，前台">
+      <div class="label">前端 UI</div>
+      <div class="grid g4">
+        <article class="card"><strong>官網前台</strong><small>首頁、關於、服務，四語</small></article>
+        <article class="card"><strong>詢問表單</strong><small>聯絡我們，必填項</small></article>
+        <article class="card"><strong>後台登入頁</strong><small>/admin/login</small></article>
+        <article class="card"><strong>後台管理畫面</strong><small>/admin，詢問與文案</small></article>
+      </div>
+      <div class="zone front">前台</div>
+    </section>
+
+    <section class="layer" aria-label="應用服務層，後台">
+      <div class="label">應用服務層</div>
+      <div class="grid g3">
+        <article class="card"><strong>客戶詢問管理</strong><small>收件、搜尋、改狀態、軟刪</small></article>
+        <article class="card"><strong>網站文案管理</strong><small>依語系改表單用字</small></article>
+        <article class="card"><strong>登入與登出</strong><small>核對密碼、結束工作階段</small></article>
+      </div>
+      <div class="zone back">後台</div>
+    </section>
+
+    <section class="layer" aria-label="基礎服務層，後台">
+      <div class="label">基礎服務層</div>
+      <div class="grid g4">
+        <article class="card perm"><strong>登入驗證</strong><small>Cookie，未登入 401</small></article>
+        <article class="card perm"><strong>密碼比對</strong><small>環境變數共用密碼</small></article>
+        <article class="card"><strong>詢問表單檢查</strong><small>必填、信箱、長度、條款</small></article>
+        <article class="card"><strong>靜態資源</strong><small>網頁、CSS、JS、圖片</small></article>
+      </div>
+      <div class="zone back">後台</div>
+    </section>
+
+    <section class="layer" aria-label="基礎設施層，雲端">
+      <div class="label">基礎設施層</div>
+      <div class="grid g3">
+        <article class="card"><strong>Cloudflare Pages</strong><small>網站與 Functions</small></article>
+        <article class="card"><strong>D1 資料庫</strong><small>enquiries、enquiry_copy</small></article>
+        <article class="card"><strong>GitHub、wrangler</strong><small>原始碼、部署上線</small></article>
+      </div>
+      <div class="zone cloud">雲端</div>
+    </section>
+  </main>
+</body>
+</html>

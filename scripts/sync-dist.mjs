@@ -12,6 +12,7 @@ const dist = path.join(root, "dist");
 const FILES = [
   "index.html",
   "about.html",
+  "architecture.html",
   "agency.html",
   "contact.html",
   "enquiry-briefing.html",
