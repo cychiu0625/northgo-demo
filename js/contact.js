@@ -230,6 +230,11 @@
       form.querySelectorAll('[name="services"]:checked').forEach(function (box) {
         services.push(box.value);
       });
+      var lang = (document.documentElement.getAttribute("lang") || "zh-Hant").toLowerCase();
+      if (lang.indexOf("zh") === 0) lang = "zh-tw";
+      else if (lang.indexOf("ja") === 0) lang = "ja";
+      else if (lang.indexOf("vi") === 0) lang = "vi";
+      else lang = "en";
       return {
         "given-name": String(fields.namedItem("given-name") && fields.namedItem("given-name").value || "").trim(),
         "family-name": String(fields.namedItem("family-name") && fields.namedItem("family-name").value || "").trim(),
@@ -240,6 +245,7 @@
         services: services,
         message: String(fields.namedItem("message") && fields.namedItem("message").value || ""),
         "ship-date": String(fields.namedItem("ship-date") && fields.namedItem("ship-date").value || "").trim(),
+        lang: lang,
         terms: !!(fields.namedItem("terms") && fields.namedItem("terms").checked)
       };
     }

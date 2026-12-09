@@ -15,8 +15,8 @@ export async function onRequestGet(context) {
 
   const url = new URL(request.url);
   const status = String(url.searchParams.get("status") || "").trim();
-  const company = String(
-    url.searchParams.get("company") || url.searchParams.get("q") || ""
+  const q = String(
+    url.searchParams.get("q") || url.searchParams.get("company") || ""
   ).trim();
   const includeDeleted = url.searchParams.get("include_deleted") === "1";
 
@@ -41,9 +41,13 @@ export async function onRequestGet(context) {
     }
   }
 
-  if (company) {
-    where.push("company LIKE ?");
-    binds.push("%" + company.replace(/%/g, "") + "%");
+  /* 搜尋：公司／姓名／信箱／訊息（前台送來的內容都能找） */
+  if (q) {
+    const like = "%" + q.replace(/%/g, "") + "%";
+    where.push(
+      "(company LIKE ? OR given_name LIKE ? OR family_name LIKE ? OR email LIKE ? OR message LIKE ? OR IFNULL(note,'') LIKE ?)"
+    );
+    binds.push(like, like, like, like, like, like);
   }
 
   if (where.length) sql += " WHERE " + where.join(" AND ");

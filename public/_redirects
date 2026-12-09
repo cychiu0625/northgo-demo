@@ -1,0 +1,5 @@
+# Cloudflare Pages: admin .html → extensionless（自訂網域上 .html 會 404）
+/admin/login.html   /admin/login   301
+/admin/index.html   /admin         301
+/admin/copy.html    /admin/copy    301
+/admin/             /admin/index   200

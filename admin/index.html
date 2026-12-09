@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Northgo Admin · 客戶詢問</title>
-  <link rel="stylesheet" href="admin.css?v=1.7.1">
+  <link rel="stylesheet" href="/admin/admin.css?v=1.7.4">
 </head>
 <body data-admin="inbox">
   <div class="shell console">
     <header class="top console-top">
       <nav class="tabs" aria-label="Admin">
-        <a href="index.html" data-nav="inbox">客戶詢問</a>
-        <a href="copy.html" data-nav="copy">網站內容</a>
+        <a href="/admin/" data-nav="inbox">客戶詢問</a>
+        <a href="/admin/copy" data-nav="copy">網站內容</a>
         <span class="tab-disabled" title="即將開放">媒體</span>
         <span class="tab-disabled" title="即將開放">動態頁面</span>
         <span class="tab-disabled" title="即將開放">使用者</span>
       </nav>
       <div class="top-actions">
-        <a class="btn ghost" href="../contact.html#enquiry" target="_blank" rel="noopener">前台詢價</a>
+        <a class="btn ghost" href="/contact#enquiry" target="_blank" rel="noopener">前台詢價</a>
         <button type="button" class="btn ghost" data-logout>登出</button>
       </div>
     </header>
@@ -27,13 +27,13 @@
       <div class="page-head">
         <div>
           <h1>客戶詢問</h1>
-          <p class="lede">清單可篩選；點列看明細、改狀態／備註；刪除前問「確定刪除？」（軟刪）。試假資料「客戶 A」。</p>
+          <p class="lede">前台送來的詢價清單。可搜尋、篩選狀態；用「編輯／刪除」維護內容。</p>
         </div>
       </div>
 
       <div class="filter-bar">
-        <label class="field search">公司名
-          <input id="search-q" type="search" placeholder="例如：客戶 A" autocomplete="off">
+        <label class="field search">搜尋
+          <input id="search-q" type="search" placeholder="姓名、公司、Email" autocomplete="off">
         </label>
         <label class="field">狀態
           <select id="status-filter">
@@ -59,13 +59,15 @@
 
       <section class="table-card" aria-label="詢價清單">
         <div class="table-wrap">
-          <table class="data-table">
+          <table class="data-table inbox-table">
             <thead>
               <tr>
-                <th>編號</th>
+                <th>時間</th>
+                <th>姓名</th>
                 <th>公司</th>
+                <th>電子郵件</th>
                 <th>狀態</th>
-                <th>建立時間</th>
+                <th>操作</th>
               </tr>
             </thead>
             <tbody id="enquiry-rows"></tbody>
@@ -90,17 +92,17 @@
       <h2>客戶詢問 CRUD</h2>
       <p class="lede">已登入窗口管理前台送來的詢價。API：<code>/api/admin/enquiries</code>。</p>
       <ul class="settings-list">
-        <li><b>R</b>：清單（編號／公司／狀態／建立時間）；篩選；點列看訊息與備註</li>
-        <li><b>U</b>：只改狀態與備註；儲存後清單同步；不改客戶原文</li>
-        <li><b>D</b>：先問「確定刪除？」→ 軟刪（寫 deleted_at）；清單預設不再顯示</li>
+        <li><b>R</b>：清單（時間／姓名／公司／Email／狀態）；搜尋與篩選</li>
+        <li><b>U</b>：按「編輯」看明細、改狀態與備註</li>
+        <li><b>D</b>：按「刪除」→ 確認後軟刪，清單不再顯示</li>
       </ul>
       <div class="actions">
-        <a class="btn" href="copy.html">前往網站內容</a>
+        <a class="btn" href="/admin/copy">前往網站內容</a>
         <button class="btn primary" value="ok">關閉</button>
       </div>
     </form>
   </dialog>
 
-  <script src="admin.js?v=1.7.1"></script>
+  <script src="/admin/admin.js?v=1.7.4"></script>
 </body>
 </html>

@@ -81,6 +81,8 @@ export function validateEnquiryBody(body) {
   var message = pick(body, "message", "message");
   var shipDate = pick(body, "ship_date", "ship-date").trim();
   var services = servicesValue(body);
+  var lang = pick(body, "lang", "lang").trim() || "zh-tw";
+  if (["zh-tw", "en", "ja", "vi"].indexOf(lang) < 0) lang = "zh-tw";
 
   if (!givenName) fields["given-name"] = MSG.fieldCheck;
   if (!familyName) fields["family-name"] = MSG.fieldCheck;
@@ -106,7 +108,7 @@ export function validateEnquiryBody(body) {
           services: services.slice(0, 400),
           message: message.slice(0, 4000),
           ship_date: shipDate.slice(0, 40),
-          lang: "zh-tw"
+          lang: lang
         }
       : null
   };

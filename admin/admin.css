@@ -156,8 +156,22 @@ h1 { margin: 0 0 8px; letter-spacing: -0.03em; color: var(--navy); font-size: cl
 }
 .data-table tbody tr:hover { background: #f8fbfd; }
 .data-table tbody tr[data-active="true"] { background: #e7f8fa; }
+.data-table td.col-time {
+  white-space: nowrap;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.data-table td.col-email {
+  word-break: break-all;
+}
+.data-table td.col-actions { white-space: nowrap; }
 .row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.row-actions .btn { min-height: 34px; padding: 0 12px; font-size: 0.9rem; }
+.row-actions .btn {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+  border-radius: 999px;
+}
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -246,7 +260,7 @@ textarea { min-height: 96px; resize: vertical; }
 .badge.status-progress { background: #e8eef5; color: #35506e; }
 .badge.done,
 .badge.status-done { background: #e7f7f2; color: #0e6b56; }
-.data-table tbody tr[data-id] { cursor: pointer; }
+.inbox-table .col-actions .btn { cursor: pointer; }
 .detail-grid {
   display: grid;
   gap: 10px;

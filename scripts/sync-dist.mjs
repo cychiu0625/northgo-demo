@@ -28,6 +28,7 @@ const FILES = [
 ];
 
 const DIRS = ["admin", "content", "css", "img", "js"];
+const PUBLIC_FILES = ["_redirects"];
 
 function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
@@ -68,4 +69,13 @@ function copyDir(rel) {
 ensureDir(dist);
 FILES.forEach(copyFile);
 DIRS.forEach(copyDir);
+PUBLIC_FILES.forEach(function (name) {
+  const from = path.join(root, "public", name);
+  const to = path.join(dist, name);
+  if (!fs.existsSync(from)) {
+    console.warn("skip missing public:", name);
+    return;
+  }
+  fs.copyFileSync(from, to);
+});
 console.log("synced static assets → dist/");

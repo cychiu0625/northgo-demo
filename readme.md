@@ -7,8 +7,8 @@
 | 頁面 | 路徑 |
 |------|------|
 | 詢價表 | `contact.html#enquiry` |
-| 後台登入 | `admin/login.html` |
-| 客戶詢問 | `admin/index.html` |
+| 後台登入 | `/admin/login` |
+| 客戶詢問 | `/admin/` |
 
 ## 本機
 

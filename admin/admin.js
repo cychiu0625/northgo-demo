@@ -61,7 +61,7 @@
   function requireSession() {
     return api("/api/admin/session").then(function (res) {
       if (!res.ok) {
-        location.replace("login.html");
+        location.replace("/admin/login");
         return false;
       }
       return true;
@@ -73,7 +73,7 @@
     if (!btn) return;
     btn.addEventListener("click", function () {
       api("/api/admin/logout", { method: "POST" }).finally(function () {
-        location.href = "login.html";
+        location.href = "/admin/login";
       });
     });
   }
@@ -91,12 +91,13 @@
     var err = document.getElementById("login-error");
     var submit = form.querySelector("button[type='submit']");
     api("/api/admin/session").then(function (res) {
-      if (res.ok) location.replace("index.html");
+      if (res.ok) location.replace("/admin/");
     });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       err.hidden = true;
       submit.disabled = true;
+      submit.textContent = "登入中…";
       var password = form.password.value;
       api("/api/admin/login", { method: "POST", body: { password: password } }).then(function (res) {
         if (!res.ok) {
@@ -105,13 +106,16 @@
             ? "伺服器未設定管理密碼，請先在 Cloudflare 設定密鑰。"
             : "密碼錯誤。";
           submit.disabled = false;
+          submit.textContent = "進入後台";
           return;
         }
-        location.href = "index.html";
+        submit.textContent = "進入中…";
+        location.href = "/admin/";
       }).catch(function () {
         err.hidden = false;
         err.textContent = "無法連線伺服器。";
         submit.disabled = false;
+        submit.textContent = "進入後台";
       });
     });
   }
@@ -233,15 +237,15 @@
     function load() {
       var params = [];
       if (filter.value) params.push("status=" + encodeURIComponent(filter.value));
-      if (search.value.trim()) params.push("company=" + encodeURIComponent(search.value.trim()));
+      if (search.value.trim()) params.push("q=" + encodeURIComponent(search.value.trim()));
       var q = params.length ? ("?" + params.join("&")) : "";
       return api("/api/admin/enquiries" + q).then(function (res) {
         if (res.status === 401) {
-          location.replace("login.html");
+          location.replace("/admin/login");
           return;
         }
         if (!res.ok) {
-          rowsRoot.innerHTML = "<tr><td colspan=\"4\" class=\"err\">無法載入詢價清單。</td></tr>";
+          rowsRoot.innerHTML = "<tr><td colspan=\"6\" class=\"err\">無法載入詢價清單。</td></tr>";
           empty.hidden = true;
           return;
         }
@@ -274,18 +278,30 @@
       rowsRoot.innerHTML = rows.map(function (item) {
         return [
           "<tr data-id=\"" + escapeAttr(item.id) + "\" data-active=\"" + (item.id === selected && mode !== "create") + "\">",
-          "<td><code>" + escapeHtml(item.id) + "</code></td>",
+          "<td class=\"col-time\">" + escapeHtml(formatWhen(item.created_at)) + "</td>",
+          "<td>" + escapeHtml(displayName(item) || "—") + "</td>",
           "<td>" + escapeHtml(item.company || "—") + "</td>",
+          "<td class=\"col-email\">" + escapeHtml(item.email || "—") + "</td>",
           "<td>" + statusBadge(item.status) + "</td>",
-          "<td>" + escapeHtml(formatWhen(item.created_at)) + "</td>",
+          "<td class=\"col-actions\"><div class=\"row-actions\">",
+          "<button type=\"button\" class=\"btn\" data-edit=\"" + escapeAttr(item.id) + "\">編輯</button>",
+          "<button type=\"button\" class=\"btn danger\" data-delete=\"" + escapeAttr(item.id) + "\">刪除</button>",
+          "</div></td>",
           "</tr>"
         ].join("");
       }).join("");
 
-      rowsRoot.querySelectorAll("tr[data-id]").forEach(function (tr) {
-        tr.addEventListener("click", function () {
-          showDetail(tr.getAttribute("data-id"));
+      rowsRoot.querySelectorAll("[data-edit]").forEach(function (btn) {
+        btn.addEventListener("click", function (event) {
+          event.stopPropagation();
+          showDetail(btn.getAttribute("data-edit"));
         });
+      });
+      rowsRoot.querySelectorAll("[data-delete]").forEach(function (btn) {
+        var id = btn.getAttribute("data-delete");
+        var item = items.find(function (row) { return row.id === id; });
+        if (!item) return;
+        bindDelete(item, btn);
       });
     }
 
@@ -306,7 +322,7 @@
         api("/api/admin/enquiries/" + encodeURIComponent(item.id), { method: "DELETE" }).then(function (res) {
           deleteBtn.disabled = false;
           if (res.status === 401) {
-            location.replace("login.html");
+            location.replace("/admin/login");
             return;
           }
           if (!res.ok) {
@@ -392,7 +408,7 @@
           var ok = document.getElementById("detail-ok");
           var err = document.getElementById("detail-err");
           if (res.status === 401) {
-            location.replace("login.html");
+            location.replace("/admin/login");
             return;
           }
           if (res.status === 400 && res.data && res.data.error === "id mismatch") {
@@ -484,7 +500,7 @@
         req.then(function (res) {
           saveBtn.disabled = false;
           if (res.status === 401) {
-            location.replace("login.html");
+            location.replace("/admin/login");
             return;
           }
           if (!res.ok || !res.data.item) {
@@ -526,7 +542,7 @@
       renderList();
       api("/api/admin/enquiries/" + encodeURIComponent(id)).then(function (res) {
         if (res.status === 401) {
-          location.replace("login.html");
+          location.replace("/admin/login");
           return;
         }
         if (!res.ok || !res.data.item) {
